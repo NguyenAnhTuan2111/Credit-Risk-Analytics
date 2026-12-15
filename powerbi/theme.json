@@ -1,0 +1,39 @@
+{
+  "name": "Credit Risk - Purple Neutral",
+  "dataColors": [
+    "#5B21B6",
+    "#A78BFA",
+    "#16A34A",
+    "#D97706",
+    "#DC2626",
+    "#94A3B8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1E293B",
+  "tableAccent": "#5B21B6",
+  "good": "#16A34A",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#1E293B"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#1E293B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1E293B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#2E1065"
+    }
+  }
+}

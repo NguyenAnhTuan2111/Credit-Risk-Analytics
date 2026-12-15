@@ -1,0 +1,269 @@
+table Customer
+	lineageTag: e39c6cc5-c501-473b-afc1-ac95e3caa664
+
+	measure 'Total Customers' = DISTINCTCOUNT('Customer'[customer_id])
+		formatString: #,0
+		lineageTag: e9c44b3b-9ff5-4119-a8eb-a88e27be34df
+
+	measure 'Total Credit Limit' = SUM('Customer'[credit_limit])
+		formatString: #,0
+		lineageTag: 713bc022-6bad-4d36-b8b4-83e51a3ca304
+
+	measure 'Average Credit Limit' = AVERAGE('Customer'[credit_limit])
+		formatString: #,0.00
+		lineageTag: 229c0560-dc3e-49c5-8b37-2b1377a3231b
+
+	measure 'Total Bill Amount' = SUM('Monthly'[bill_amount])
+		formatString: #,0
+		lineageTag: 53862541-450b-41db-90ac-d0e77b146b0c
+
+	measure 'Total Payment Amount' = SUM('Monthly'[payment_amount])
+		formatString: #,0
+		lineageTag: 0d6d5dd3-578c-49f2-ba17-2fc0df040b84
+
+	measure 'Bill-to-Limit Ratio' = IF(HASONEVALUE('Month'[reporting_month]), DIVIDE([Total Bill Amount], SUM('Monthly'[credit_limit])))
+		formatString: 0.00%
+		lineageTag: 4d882ec3-67b1-4f9f-b691-7366f98550e4
+
+	measure 'Zero Payment Share' = DIVIDE(CALCULATE(COUNTROWS('Monthly'), 'Monthly'[payment_amount] = 0), COUNTROWS('Monthly'))
+		formatString: 0.00%
+		lineageTag: 3d67a125-61d6-477b-adc1-dac05cce8b34
+
+	measure 'Positive PAY Customers' = CALCULATE(DISTINCTCOUNT('Monthly'[customer_id]), 'Monthly'[raw_repayment_status] > 0)
+		formatString: #,0
+		lineageTag: 7f017168-4ab4-4f6e-abbd-238619744fba
+
+	measure 'Positive PAY Rate' = DIVIDE(CALCULATE(COUNTROWS('Monthly'), 'Monthly'[raw_repayment_status] > 0), COUNTROWS('Monthly'))
+		formatString: 0.00%
+		lineageTag: 02b1e8eb-ae3c-4e68-a677-4d6d00ca2707
+
+	measure 'Customers with historical Positive PAY' = CALCULATE([Total Customers], 'Customer'[positive_pay_months] > 0)
+		formatString: #,0
+		lineageTag: b9dd03dd-97b5-4ad8-b841-1785a9d92aa5
+
+	measure 'Positive PAY Frequency' = AVERAGE('Customer'[positive_pay_months])
+		formatString: #,0.00
+		lineageTag: 0c54bdad-d0f2-4d62-a9b6-9e632a42daa1
+
+	measure 'Longest Positive Streak' = MAX('Customer'[longest_positive_streak])
+		formatString: #,0
+		lineageTag: 9c5d5543-901e-4a77-9724-7bb18467d061
+
+	measure 'Transition Count' = COUNTROWS('Transition')
+		formatString: #,0
+		lineageTag: 34131ec2-4cb9-4fe3-ac9c-d0e8d70cc3a6
+
+	measure 'Transition Rate' =
+			VAR SourceCount = CALCULATE([Transition Count], REMOVEFILTERS('PAY To'))
+			RETURN IF(HASONEVALUE('Month Pair'[month_pair]) && HASONEVALUE('PAY From'[pay_code]) && SourceCount > 0,
+			    DIVIDE(COALESCE([Transition Count], 0), SourceCount))
+		formatString: 0.00%
+		lineageTag: a1d7ab6f-33e7-4549-9a5c-9ff82191e57e
+
+	measure 'Observed Defaults' = CALCULATE(COUNTROWS('Outcome'), 'Outcome'[default_next_month] = 1)
+		formatString: #,0
+		lineageTag: d2099912-0a01-4d21-814b-389990621696
+
+	measure 'Observed Default Rate' = DIVIDE([Observed Defaults], COUNTROWS('Outcome'))
+		formatString: 0.00%
+		lineageTag: 15eff6d7-3fe9-452c-b2d3-742c1e0eb8c7
+
+	measure 'Customers by Monitoring Priority' = [Total Customers]
+		formatString: #,0
+		lineageTag: 5d381c80-28ba-4a01-8daf-5684ab25470b
+
+	measure 'Monitoring Segment Share' = DIVIDE([Total Customers], CALCULATE([Total Customers], REMOVEFILTERS('Customer'[monitoring_segment], 'Customer'[segment_order], 'Customer'[segment_reason])))
+		formatString: 0.00%
+		lineageTag: d1cb0a04-98cf-47e9-bd4e-f8e4b58c5328
+
+	measure 'Overall Observed Default Rate' = CALCULATE([Observed Default Rate], REMOVEFILTERS('Customer'[monitoring_segment], 'Customer'[segment_order], 'Customer'[segment_reason]))
+		formatString: 0.00%
+		lineageTag: b054cdcf-a26f-4829-a839-6d2579c82c64
+
+	measure 'Default Rate Lift' = DIVIDE([Observed Default Rate], [Overall Observed Default Rate])
+		formatString: 0.00"x"
+		lineageTag: 21250b66-71d8-494f-a5c6-f177413ed9ab
+
+	measure 'Default Capture Rate' = DIVIDE([Observed Defaults], CALCULATE([Observed Defaults], REMOVEFILTERS('Customer'[monitoring_segment], 'Customer'[segment_order], 'Customer'[segment_reason])))
+		formatString: 0.00%
+		lineageTag: 998f94e6-4daf-49d4-9afc-f97b74ae5cba
+
+	measure 'Warning Flag Coverage' =
+			IF(HASONEVALUE('Indicator'[indicator]),
+			    DIVIDE(COALESCE(CALCULATE(DISTINCTCOUNT('Warnings'[customer_id]), 'Warnings'[flag_value] = 1), 0),
+			           CALCULATE(DISTINCTCOUNT('Warnings'[customer_id]), 'Warnings'[flag_value] IN {0, 1})))
+		formatString: 0.00%
+		lineageTag: 129d677c-3c78-43b5-9be7-cc51b5d9278b
+
+	measure 'Flagged Default Rate' =
+			IF(HASONEVALUE('Indicator'[indicator]),
+			    VAR Ids = CALCULATETABLE(VALUES('Warnings'[customer_id]), 'Warnings'[flag_value] = 1)
+			    RETURN CALCULATE([Observed Default Rate], KEEPFILTERS(TREATAS(Ids, 'Outcome'[customer_id]))))
+		formatString: 0.00%
+		lineageTag: 1762787f-6c17-4e3c-a634-79ca9a000ad6
+
+	measure 'Unflagged Default Rate' =
+			IF(HASONEVALUE('Indicator'[indicator]),
+			    VAR Ids = CALCULATETABLE(VALUES('Warnings'[customer_id]), 'Warnings'[flag_value] = 0)
+			    RETURN CALCULATE([Observed Default Rate], KEEPFILTERS(TREATAS(Ids, 'Outcome'[customer_id]))))
+		formatString: 0.00%
+		lineageTag: 6f7a9be0-35be-4957-af1d-d0fa35a31e5c
+
+	measure 'Warning Default Capture Rate' =
+			IF(HASONEVALUE('Indicator'[indicator]),
+			    VAR Ids = CALCULATETABLE(VALUES('Warnings'[customer_id]), 'Warnings'[flag_value] = 1)
+			    RETURN DIVIDE(CALCULATE([Observed Defaults], KEEPFILTERS(TREATAS(Ids, 'Outcome'[customer_id]))), [Observed Defaults]))
+		formatString: 0.00%
+		lineageTag: f43098db-6510-4502-a55e-926e3a653d09
+
+	measure 'Monthly Records' = COUNTROWS('Monthly')
+		formatString: #,0
+		lineageTag: 567fa8b5-ba2b-42b5-989a-c98c43eb678c
+
+	measure 'Selected Flag' = SELECTEDVALUE('Warnings'[flag_value])
+		formatString: 0
+		lineageTag: 59a7cf66-7a41-4bb3-9e4b-565153c4e87a
+
+	column customer_id
+		dataType: int64
+		lineageTag: bd9cfb1e-5ee9-4300-beeb-54c742a533e4
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column sex_code
+		dataType: int64
+		lineageTag: 73c6fbec-a8f4-4faa-8489-d6f4f2e01729
+		summarizeBy: none
+		sourceColumn: sex_code
+
+	column education_code
+		dataType: int64
+		lineageTag: e5d9221b-bfd1-474b-a9d9-d7acea72ca20
+		summarizeBy: none
+		sourceColumn: education_code
+
+	column marriage_code
+		dataType: int64
+		lineageTag: a8d445be-3721-4def-9eec-12d4080bfb44
+		summarizeBy: none
+		sourceColumn: marriage_code
+
+	column age
+		dataType: int64
+		lineageTag: dc52a4fe-0e1e-404a-a73f-ca135ddecfe6
+		summarizeBy: none
+		sourceColumn: age
+
+	column sex_group
+		dataType: string
+		lineageTag: 53539d57-1894-440b-a23e-d10662759eed
+		summarizeBy: none
+		sourceColumn: sex_group
+
+	column education_group
+		dataType: string
+		lineageTag: b6546cf0-6b7c-4635-9c81-835a17b60d38
+		summarizeBy: none
+		sourceColumn: education_group
+
+	column marriage_group
+		dataType: string
+		lineageTag: 8b265209-88c0-488b-a26c-89cf4ac650f2
+		summarizeBy: none
+		sourceColumn: marriage_group
+
+	column credit_limit
+		dataType: int64
+		lineageTag: dd4b523d-fdc6-4766-81a9-c4f505998653
+		summarizeBy: none
+		sourceColumn: credit_limit
+
+	column latest_pay_code
+		dataType: int64
+		lineageTag: 5cd6defa-d6c5-4176-ab73-67fcf61ec9b3
+		summarizeBy: none
+		sourceColumn: latest_pay_code
+
+	column positive_pay_months
+		dataType: int64
+		lineageTag: 7ca329c8-784f-4be0-94fb-40269724af67
+		summarizeBy: none
+		sourceColumn: positive_pay_months
+
+	column longest_positive_streak
+		dataType: int64
+		lineageTag: e18f4150-95c6-455f-97e1-f2b0c4b4ae05
+		summarizeBy: none
+		sourceColumn: longest_positive_streak
+
+	column maximum_positive_pay_code
+		dataType: int64
+		lineageTag: c234165f-08d9-49f3-829a-2a9a48774c93
+		summarizeBy: none
+		sourceColumn: maximum_positive_pay_code
+
+	column latest_bill_amount
+		dataType: int64
+		lineageTag: 1b1df898-321e-4c0b-a346-be855e0dce82
+		summarizeBy: none
+		sourceColumn: latest_bill_amount
+
+	column latest_payment_amount
+		dataType: int64
+		lineageTag: 93e4c5d7-8469-46aa-902a-642ce89cb3ec
+		summarizeBy: none
+		sourceColumn: latest_payment_amount
+
+	column latest_bill_to_limit_ratio
+		dataType: double
+		lineageTag: 4364d3e5-e08e-41a9-918e-171eab0ec65b
+		summarizeBy: none
+		sourceColumn: latest_bill_to_limit_ratio
+
+	column average_bill_to_limit_ratio
+		dataType: double
+		lineageTag: 2e20a432-b11b-4d23-8d95-d927b4b4a5af
+		summarizeBy: none
+		sourceColumn: average_bill_to_limit_ratio
+
+	column bill_to_limit_change_april_to_september
+		dataType: double
+		lineageTag: 8b5d79a6-0c26-4ec1-80f0-989e31338d54
+		summarizeBy: none
+		sourceColumn: bill_to_limit_change_april_to_september
+
+	column monitoring_segment
+		dataType: string
+		lineageTag: 7b03907e-c416-44e7-9ba7-76ac4d11efad
+		summarizeBy: none
+		sourceColumn: monitoring_segment
+		sortByColumn: segment_order
+
+	column segment_reason
+		dataType: string
+		lineageTag: 663c18fa-a6cf-4b58-a470-38fc40eb0741
+		summarizeBy: none
+		sourceColumn: segment_reason
+
+	column segment_order
+		dataType: int64
+		isHidden
+		lineageTag: 70f21079-8cb0-4ee6-8bac-8cc8c1da59e1
+		summarizeBy: none
+		sourceColumn: segment_order
+
+	column 'Limit band' = SWITCH(TRUE(), 'Customer'[credit_limit]<=50000,"≤50k", 'Customer'[credit_limit]<=100000,"50k–100k", 'Customer'[credit_limit]<=200000,"100k–200k", 'Customer'[credit_limit]<=500000,"200k–500k", ">500k")
+		dataType: string
+		lineageTag: b7319f0b-f9fd-48c2-b4b6-802b946ceb2e
+		sortByColumn: 'Limit band order'
+
+	column 'Limit band order' = SWITCH(TRUE(), 'Customer'[credit_limit] <= 50000, 1, 'Customer'[credit_limit] <= 100000, 2, 'Customer'[credit_limit] <= 200000, 3, 'Customer'[credit_limit] <= 500000, 4, 5)
+		dataType: int64
+		isHidden
+		lineageTag: 32a80db5-6079-4314-904c-19c580322f47
+		summarizeBy: none
+
+	partition Customer = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_customer"]}[Data] in Data
+

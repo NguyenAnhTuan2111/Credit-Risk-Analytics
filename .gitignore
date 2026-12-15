@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.pbix
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+powerbi/CreditRiskAnalytics_before*/
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/unappliedChanges.json
+reports/dashboard_screenshots/task0*.png
+reports/powerbi_07_6_live_results.json
+powerbi/bookmark_before_08_1.json
+powerbi/reset_button_before_08_1.json
+# Local project history and private career material
+docs/cv_project_description.md
+docs/cleaning_decisions.md
+docs/powerbi_model.md
+docs/powerbi_measures.md
+powerbi/redesign_077.py
+powerbi/**/DAXQueries/
+# Publish only the selected summary, screenshots, and figures
+reports/*
+!reports/validation_summary.md
+!reports/dashboard_screenshots/
+!reports/figures/

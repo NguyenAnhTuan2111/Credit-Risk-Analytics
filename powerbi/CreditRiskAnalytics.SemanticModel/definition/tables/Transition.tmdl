@@ -1,0 +1,72 @@
+table Transition
+	lineageTag: e01ccef5-18d2-4f88-8156-447ffcf8d460
+
+	column customer_id
+		dataType: int64
+		isHidden
+		lineageTag: 155b149b-10a4-4f24-9cd4-49e5bad2257d
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column previous_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: f1e2ca7f-5c7e-4fb0-929a-1527f0189427
+		summarizeBy: none
+		sourceColumn: previous_month
+
+		variation Variation
+			isDefault
+			relationship: b03c84b5-d0a2-412c-9b5b-f3d6014b9832
+			defaultHierarchy: LocalDateTable_bdfaedaf-48c9-48b8-8082-b6ff4cb9123a.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column current_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 02aa2c64-bbc0-44af-b4e9-12836aa66b50
+		summarizeBy: none
+		sourceColumn: current_month
+
+		variation Variation
+			isDefault
+			relationship: c783de2a-e7fa-4821-bd0d-3f61f93f0892
+			defaultHierarchy: LocalDateTable_0104ccc5-9b65-4a2b-a0d5-f1b2448caa59.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column previous_pay_code
+		dataType: int64
+		lineageTag: b2706d37-9d33-4b9b-9e49-428413291ab0
+		summarizeBy: none
+		sourceColumn: previous_pay_code
+
+	column current_pay_code
+		dataType: int64
+		lineageTag: c9b1938d-0091-4483-8e7f-60ea0ede32ea
+		summarizeBy: none
+		sourceColumn: current_pay_code
+
+	column positive_code_change
+		dataType: string
+		lineageTag: 731266e5-06e3-4aad-b763-a35aeabfdaf9
+		summarizeBy: none
+		sourceColumn: positive_code_change
+
+	column month_pair
+		dataType: string
+		lineageTag: 63bdde9b-7697-4a10-b48d-7cdef332f98e
+		summarizeBy: none
+		sourceColumn: month_pair
+
+	column pay_sign_transition
+		dataType: string
+		lineageTag: 42487f69-788e-491a-8905-b1901bc8d72e
+		summarizeBy: none
+		sourceColumn: pay_sign_transition
+
+	partition Transition = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_transitions"]}[Data] in Data
+

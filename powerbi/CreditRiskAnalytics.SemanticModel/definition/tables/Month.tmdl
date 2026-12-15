@@ -1,0 +1,21 @@
+table Month
+	lineageTag: 5476deea-33b2-4349-9fc0-8b148f6b5379
+
+	column reporting_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 12a62e41-ae50-46e7-b0b6-c67beac245cb
+		summarizeBy: none
+		sourceColumn: reporting_month
+
+		variation Variation
+			isDefault
+			relationship: 980e50f2-8f40-43fb-b555-10d49ebf1e0d
+			defaultHierarchy: LocalDateTable_0f1827b3-ef8f-47fe-b9e8-1306763ebd6f.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Month = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="dim_month"]}[Data] in Data
+

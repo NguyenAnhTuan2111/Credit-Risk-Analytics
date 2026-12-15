@@ -1,0 +1,73 @@
+// Each block is a separate New measure. Tables/relationships: docs/powerbi_model.md.
+Total Customers = DISTINCTCOUNT('Customer'[customer_id])
+
+Total Credit Limit = SUM('Customer'[credit_limit])
+
+Average Credit Limit = AVERAGE('Customer'[credit_limit])
+
+Total Bill Amount = SUM('Monthly'[bill_amount])
+
+Total Payment Amount = SUM('Monthly'[payment_amount])
+
+Bill-to-Limit Ratio =
+IF(HASONEVALUE('Month'[reporting_month]), DIVIDE([Total Bill Amount], SUM('Monthly'[credit_limit])))
+
+Zero Payment Share =
+DIVIDE(CALCULATE(COUNTROWS('Monthly'), 'Monthly'[payment_amount] = 0), COUNTROWS('Monthly'))
+
+Positive PAY Customers =
+CALCULATE(DISTINCTCOUNT('Monthly'[customer_id]), 'Monthly'[raw_repayment_status] > 0)
+
+Positive PAY Rate =
+DIVIDE(CALCULATE(COUNTROWS('Monthly'), 'Monthly'[raw_repayment_status] > 0), COUNTROWS('Monthly'))
+
+Customers with historical Positive PAY =
+CALCULATE([Total Customers], 'Customer'[positive_pay_months] > 0)
+
+Positive PAY Frequency = AVERAGE('Customer'[positive_pay_months])
+
+Longest Positive Streak = MAX('Customer'[longest_positive_streak])
+
+Transition Count = COUNTROWS('Transition')
+
+Transition Rate =
+VAR SourceCount = CALCULATE([Transition Count], REMOVEFILTERS('PAY To'))
+RETURN IF(HASONEVALUE('Month Pair'[month_pair]) && HASONEVALUE('PAY From'[pay_code]) && SourceCount > 0,
+    DIVIDE(COALESCE([Transition Count], 0), SourceCount))
+
+Observed Defaults = CALCULATE(COUNTROWS('Outcome'), 'Outcome'[default_next_month] = 1)
+
+Observed Default Rate = DIVIDE([Observed Defaults], COUNTROWS('Outcome'))
+
+Customers by Monitoring Priority = [Total Customers]
+
+Monitoring Segment Share =
+DIVIDE([Total Customers], CALCULATE([Total Customers], REMOVEFILTERS('Customer'[monitoring_segment], 'Customer'[segment_order], 'Customer'[segment_reason])))
+
+Overall Observed Default Rate =
+CALCULATE([Observed Default Rate], REMOVEFILTERS('Customer'[monitoring_segment], 'Customer'[segment_order], 'Customer'[segment_reason]))
+
+Default Rate Lift = DIVIDE([Observed Default Rate], [Overall Observed Default Rate])
+
+Default Capture Rate =
+DIVIDE([Observed Defaults], CALCULATE([Observed Defaults], REMOVEFILTERS('Customer'[monitoring_segment], 'Customer'[segment_order], 'Customer'[segment_reason])))
+
+Warning Flag Coverage =
+IF(HASONEVALUE('Indicator'[indicator]),
+    DIVIDE(COALESCE(CALCULATE(DISTINCTCOUNT('Warnings'[customer_id]), 'Warnings'[flag_value] = 1), 0),
+           CALCULATE(DISTINCTCOUNT('Warnings'[customer_id]), 'Warnings'[flag_value] IN {0, 1})))
+
+Flagged Default Rate =
+IF(HASONEVALUE('Indicator'[indicator]),
+    VAR Ids = CALCULATETABLE(VALUES('Warnings'[customer_id]), 'Warnings'[flag_value] = 1)
+    RETURN CALCULATE([Observed Default Rate], KEEPFILTERS(TREATAS(Ids, 'Outcome'[customer_id]))))
+
+Unflagged Default Rate =
+IF(HASONEVALUE('Indicator'[indicator]),
+    VAR Ids = CALCULATETABLE(VALUES('Warnings'[customer_id]), 'Warnings'[flag_value] = 0)
+    RETURN CALCULATE([Observed Default Rate], KEEPFILTERS(TREATAS(Ids, 'Outcome'[customer_id]))))
+
+Warning Default Capture Rate =
+IF(HASONEVALUE('Indicator'[indicator]),
+    VAR Ids = CALCULATETABLE(VALUES('Warnings'[customer_id]), 'Warnings'[flag_value] = 1)
+    RETURN DIVIDE(CALCULATE([Observed Defaults], KEEPFILTERS(TREATAS(Ids, 'Outcome'[customer_id]))), [Observed Defaults]))

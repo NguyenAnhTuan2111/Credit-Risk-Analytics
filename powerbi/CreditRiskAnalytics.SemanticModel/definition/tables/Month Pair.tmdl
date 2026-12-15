@@ -1,0 +1,41 @@
+table 'Month Pair'
+	lineageTag: 9680a927-9acd-4128-8b92-4a202badaccc
+
+	column previous_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 2480473d-d650-4303-9ac8-6c90ba0c4d37
+		summarizeBy: none
+		sourceColumn: previous_month
+
+		variation Variation
+			isDefault
+			relationship: f840cfa9-6f85-47bb-83d8-bbe859deb532
+			defaultHierarchy: LocalDateTable_93d33823-d1ed-4fd7-b726-7f39dd7c48b5.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column current_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 19b0a561-d0ad-46cb-9707-2645a69adeb1
+		summarizeBy: none
+		sourceColumn: current_month
+
+		variation Variation
+			isDefault
+			relationship: 8b9827ea-ba5f-44df-a12e-cc92e30007b6
+			defaultHierarchy: LocalDateTable_f69b1e1f-e7b5-4256-88e7-6f950a850dac.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_pair
+		dataType: string
+		lineageTag: bd4b8339-6a96-4e3a-b26c-90618354e695
+		summarizeBy: none
+		sourceColumn: month_pair
+
+	partition 'Month Pair' = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_month_pair"]}[Data] in Data
+

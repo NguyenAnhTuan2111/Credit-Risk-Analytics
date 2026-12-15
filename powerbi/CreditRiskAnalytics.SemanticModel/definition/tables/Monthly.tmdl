@@ -1,0 +1,72 @@
+table Monthly
+	lineageTag: 203be17e-8bfb-4119-ad11-5f977bea9a31
+
+	column customer_id
+		dataType: int64
+		isHidden
+		lineageTag: a33e9ff8-8db2-4a1e-b1c6-954171f28872
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column reporting_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 548daf24-8557-4d49-8e4c-d3f1dd12a606
+		summarizeBy: none
+		sourceColumn: reporting_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column credit_limit
+		dataType: int64
+		lineageTag: 8cdb307b-a5a9-4d05-b137-c44fad40e15e
+		summarizeBy: none
+		sourceColumn: credit_limit
+
+	column bill_amount
+		dataType: int64
+		lineageTag: 2e0cd426-9733-4ec3-bde5-b717c87c238d
+		summarizeBy: none
+		sourceColumn: bill_amount
+
+	column payment_amount
+		dataType: int64
+		lineageTag: e04f1438-4ff2-4b25-92da-c3df1ddbde1f
+		summarizeBy: none
+		sourceColumn: payment_amount
+
+	column bill_to_limit_ratio
+		dataType: double
+		lineageTag: 732c92d9-e398-46de-baba-4b754f6cc985
+		summarizeBy: none
+		sourceColumn: bill_to_limit_ratio
+
+	column bill_to_limit_band
+		dataType: string
+		lineageTag: 0f55acde-c83e-4004-92f4-77f7ebf202aa
+		summarizeBy: none
+		sourceColumn: bill_to_limit_band
+		sortByColumn: bill_to_limit_band_order
+
+	column payment_amount_band
+		dataType: string
+		lineageTag: ba81723b-7475-4dbb-85ef-be84b0dd550b
+		summarizeBy: none
+		sourceColumn: payment_amount_band
+
+	column raw_repayment_status
+		dataType: int64
+		lineageTag: b3bff6e7-c185-4840-8c6e-7eaa4cb085bc
+		summarizeBy: none
+		sourceColumn: raw_repayment_status
+
+	column bill_to_limit_band_order = SWITCH(TRUE(), 'Monthly'[credit_limit] <= 0, 8, 'Monthly'[bill_amount] < 0, 1, 'Monthly'[bill_amount] = 0, 2, 'Monthly'[bill_amount] * 100 <= 'Monthly'[credit_limit] * 30, 3, 'Monthly'[bill_amount] * 100 <= 'Monthly'[credit_limit] * 60, 4, 'Monthly'[bill_amount] * 100 <= 'Monthly'[credit_limit] * 90, 5, 'Monthly'[bill_amount] <= 'Monthly'[credit_limit], 6, 7)
+		dataType: int64
+		isHidden
+		lineageTag: 4a7722f9-9064-408a-8904-41abf38329db
+		summarizeBy: none
+
+	partition Monthly = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_monthly"]}[Data] in Data
+

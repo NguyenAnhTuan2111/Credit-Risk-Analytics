@@ -1,0 +1,20 @@
+table Outcome
+	lineageTag: 1bad716e-ce6c-4a9e-9f02-fea7f1c705c2
+
+	column customer_id
+		dataType: int64
+		isHidden
+		lineageTag: b1690b35-f74a-466c-8060-647cca5038ed
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column default_next_month
+		dataType: int64
+		lineageTag: 550cef30-b481-4f28-a879-9cd9a62a6524
+		summarizeBy: none
+		sourceColumn: default_next_month
+
+	partition Outcome = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="fact_payment_outcome"]}[Data] in Data
+

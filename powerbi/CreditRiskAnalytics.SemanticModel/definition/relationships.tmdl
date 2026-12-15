@@ -1,0 +1,61 @@
+relationship Monthly-Customer
+	fromColumn: Monthly.customer_id
+	toColumn: Customer.customer_id
+
+relationship Monthly-Month
+	fromColumn: Monthly.reporting_month
+	toColumn: Month.reporting_month
+
+relationship Outcome-Customer
+	fromColumn: Outcome.customer_id
+	toColumn: Customer.customer_id
+
+relationship Warnings-Customer
+	fromColumn: Warnings.customer_id
+	toColumn: Customer.customer_id
+
+relationship Warnings-Indicator
+	fromColumn: Warnings.indicator
+	toColumn: Indicator.indicator
+
+relationship Transition-Customer
+	fromColumn: Transition.customer_id
+	toColumn: Customer.customer_id
+
+relationship 'Transition-Month Pair'
+	fromColumn: Transition.month_pair
+	toColumn: 'Month Pair'.month_pair
+
+relationship 'Transition-PAY From'
+	fromColumn: Transition.previous_pay_code
+	toColumn: 'PAY From'.pay_code
+
+relationship 'Transition-PAY To'
+	fromColumn: Transition.current_pay_code
+	toColumn: 'PAY To'.pay_code
+
+relationship 980e50f2-8f40-43fb-b555-10d49ebf1e0d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Month.reporting_month
+	toColumn: LocalDateTable_0f1827b3-ef8f-47fe-b9e8-1306763ebd6f.Date
+
+relationship b03c84b5-d0a2-412c-9b5b-f3d6014b9832
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Transition.previous_month
+	toColumn: LocalDateTable_bdfaedaf-48c9-48b8-8082-b6ff4cb9123a.Date
+
+relationship c783de2a-e7fa-4821-bd0d-3f61f93f0892
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Transition.current_month
+	toColumn: LocalDateTable_0104ccc5-9b65-4a2b-a0d5-f1b2448caa59.Date
+
+relationship f840cfa9-6f85-47bb-83d8-bbe859deb532
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Month Pair'.previous_month
+	toColumn: LocalDateTable_93d33823-d1ed-4fd7-b726-7f39dd7c48b5.Date
+
+relationship 8b9827ea-ba5f-44df-a12e-cc92e30007b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Month Pair'.current_month
+	toColumn: LocalDateTable_f69b1e1f-e7b5-4256-88e7-6f950a850dac.Date
+

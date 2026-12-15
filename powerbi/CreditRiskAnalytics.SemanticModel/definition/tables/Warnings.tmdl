@@ -1,0 +1,26 @@
+table Warnings
+	lineageTag: 366965ae-43ee-4ad7-9b20-8a0b58108a27
+
+	column customer_id
+		dataType: int64
+		isHidden
+		lineageTag: 0eba5976-84fe-4c69-9912-89ee37c0e5f7
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column indicator
+		dataType: string
+		lineageTag: 77eed364-d0ff-4057-8587-533099ac7c4e
+		summarizeBy: none
+		sourceColumn: indicator
+
+	column flag_value
+		dataType: int64
+		lineageTag: ff27b668-167b-4c0e-add7-f39fa354e4bb
+		summarizeBy: none
+		sourceColumn: flag_value
+
+	partition Warnings = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_warning_detail"]}[Data] in Data
+

@@ -1,0 +1,382 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Bookmark 1",
+  "name": "b7094f2c1b62cf13be72",
+  "options": {
+    "targetVisualNames": [
+      "cd91c43e93290ed1084d"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "aaaaaaaaaaaaaaaaaaa3",
+    "sections": {
+      "aaaaaaaaaaaaaaaaaaa3": {
+        "visualContainers": {
+          "00000000000000000010": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0da816cd45d4dff7d2d5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c63d728f45d0895b54f7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Total Customers"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "00000000000000000011": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d58ea28a0e447c6262b5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1e4ecbb1c6ae81dfab11",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Observed Default Rate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "af9f0279e4eb9e86669a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Overall Observed Default Rate"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "00000000000000000012": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "919b0a23881ddca6f41c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "00000000000000000013": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f02e26cda4210d8128e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6222a2ba1a23cd3ae8f9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Observed Defaults"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "649ad84220c3c1309192",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Default Rate Lift"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fabdf1ea9648641bf1b8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Default Capture Rate"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "00000000000000000014": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "69662e7266598602d47f",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicator"
+                        }
+                      },
+                      "Property": "indicator"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4b466dac6f8674a10eaa",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Warning Flag Coverage"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "78047f57720d307f6994",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "Flagged Default Rate"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicator"
+                        }
+                      },
+                      "Property": "indicator"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "00000000000000000015": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bed2b7db127f6eef3646",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "customer_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2ebdf3e7d53cf9d6c7d4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "monitoring_segment"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0ba5e267706cad9c7164",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Customer"
+                        }
+                      },
+                      "Property": "segment_reason"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "cd91c43e93290ed1084d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

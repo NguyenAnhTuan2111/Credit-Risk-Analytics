@@ -1,0 +1,13 @@
+table Indicator
+	lineageTag: a2afaece-a19f-4876-b2bf-fafc2aeef5fd
+
+	column indicator
+		dataType: string
+		lineageTag: f48ed1bf-1a82-484c-a7dd-4f85d3007ce7
+		summarizeBy: none
+		sourceColumn: indicator
+
+	partition Indicator = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_warning_detail"]}[Data], Indicators = Table.Distinct(Table.SelectColumns(Data,{"indicator"})) in Indicators
+

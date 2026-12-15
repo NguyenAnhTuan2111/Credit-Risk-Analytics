@@ -1,0 +1,13 @@
+table 'PAY To'
+	lineageTag: 68e2b960-f691-4421-815c-ddadbc7d7eb7
+
+	column pay_code
+		dataType: int64
+		lineageTag: 0d66e24a-fea8-4d67-ad58-0fecfebdda76
+		summarizeBy: none
+		sourceColumn: pay_code
+
+	partition 'PAY To' = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "CreditRiskAnalytics"), Data = Source{[Schema="dbo",Item="vw_pbi_pay_code"]}[Data] in Data
+

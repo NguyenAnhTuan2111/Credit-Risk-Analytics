@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["Customer","Month","Monthly","Outcome","Warnings","Transition","Month Pair","PAY From","PAY To","Indicator"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Customer
+ref table Month
+ref table Monthly
+ref table Outcome
+ref table Warnings
+ref table Transition
+ref table 'Month Pair'
+ref table 'PAY From'
+ref table 'PAY To'
+ref table Indicator
+ref table DateTableTemplate_f4d02052-2941-4753-98ec-137ca7eb0755
+ref table LocalDateTable_0f1827b3-ef8f-47fe-b9e8-1306763ebd6f
+ref table LocalDateTable_bdfaedaf-48c9-48b8-8082-b6ff4cb9123a
+ref table LocalDateTable_0104ccc5-9b65-4a2b-a0d5-f1b2448caa59
+ref table LocalDateTable_93d33823-d1ed-4fd7-b726-7f39dd7c48b5
+ref table LocalDateTable_f69b1e1f-e7b5-4256-88e7-6f950a850dac
+
